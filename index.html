@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowHub - Wellness & Beauty Directory</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        header { text-align: center; padding: 20px; background-color: #4CAF50; color: white; }
+        #search-section { margin: 20px 0; text-align: center; }
+        #search-input { padding: 10px; width: 300px; }
+        #filter-select { padding: 10px; }
+        #listings { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .listing { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .listing h3 { margin-top: 0; }
+        .listing img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; }
+        .featured { border: 2px solid #FFD700; }
+        .review { font-style: italic; color: #555; }
+        .affiliate-link { display: block; margin-top: 10px; color: #4CAF50; text-decoration: none; }
+        footer { text-align: center; margin-top: 20px; padding: 10px; background: #ddd; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GlowHub: Your Directory for Wellness & Beauty in 2025</h1>
+        <p>Discover local spas, skincare experts, fitness centers, and more. Focus on trends like natural ingredients, AI-personalized treatments, and longevity wellness.</p>
+    </header>
+
+    <section id="search-section">
+        <input type="text" id="search-input" placeholder="Search by name or service...">
+        <select id="filter-select">
+            <option value="">All Trends</option>
+            <option value="Organic">Natural/Organic Beauty</option>
+            <option value="Longevity">Longevity Wellness</option>
+            <option value="Mental">Mental Health Spas</option>
+            <option value="Functional">Functional Nutrition</option>
+        </select>
+    </section>
+
+    <section id="listings">
+        <!-- Listings will be populated here via JS -->
+    </section>
+
+    <footer>
+        <p>&copy; 2025 GlowHub. Monetized via premium listings and affiliates. <a href="#premium">Upgrade to Featured</a></p>
+    </footer>
+
+    <script>
+        // Sample data for listings (seed with 15-20; expand by adding more objects)
+        const listingsData = [
+            {
+                name: "Zen Glow Spa",
+                location: "New York, NY",
+                services: "Red light therapy, organic facials",
+                trends: ["Longevity", "Organic"],
+                description: "AI-personalized treatments for anti-aging.",
+                image: "https://via.placeholder.com/300x150?text=Zen+Glow+Spa",
+                map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2412!2d-73.987767!3d40.748817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire+State+Building!5e0!3m2!1sen!2sus!4v1620000000000",
+                review: "5/5 - Relaxing and effective!",
+                website: "https://example.com/zen-glow",
+                affiliate: "https://amazon.com/affiliate-link?tag=youraffid",
+                featured: true
+            },
+            {
+                name: "Mindful Moves Yoga",
+                location: "Los Angeles, CA",
+                services: "Yoga classes with mental health focus",
+                trends: ["Mental"],
+                description: "In-person sessions for mindfulness and wellness.",
+                image: "https://via.placeholder.com/300x150?text=Mindful+Moves+Yoga",
+                map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.7332!2d-118.243685!3d34.052234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c6cd2d4f7f0b%3A0x2b8d1d0f2e2e2e2e!2sLos+Angeles!5e0!3m2!1sen!2sus!4v1620000000000",
+                review: "4.8/5 - Great for stress relief.",
+                website: "https://example.com/mindful-moves",
+                affiliate: "",
+                featured: false
+            },
+            {
+                name: "EcoBeauty Hub",
+                location: "San Francisco, CA",
+                services: "Sustainable skincare and facials",
+                trends: ["Organic", "Functional"],
+                description: "Eco-friendly products and treatments.",
+                image: "https://via.placeholder.com/300x150?text=EcoBeauty+Hub",
+                map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019!2d-122.419416!3d37.77493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064f3a8f3db%3A0xe3a87d9d9d9d9d9d!2sSan+Francisco!5e0!3m2!1sen!2sus!4v1620000000000",
+                review: "5/5 - Love the natural ingredients!",
+                website: "https://example.com/eco-beauty",
+                affiliate: "https://amazon.com/affiliate-link?tag=youraffid",
+                featured: true
+            },
+            // Add more listings here (aim for 15-20 total). Example:
+            {
+                name: "Vitality Wellness Center",
+                location: "Chicago, IL",
+                services: "Functional nutrition coaching, gut-health spas",
+                trends: ["Functional", "Longevity"],
+                description: "Personalized plans for longevity.",
+                image: "https://via.placeholder.com/300x150?text=Vitality+Wellness",
+                map: "https://www.google.com/maps/embed?pb=...[add real embed]",
+                review: "4.7/5 - Transformative experience.",
+                website: "https://example.com/vitality",
+                affiliate: "",
+                featured: false
+            },
+            // Continue adding...
+        ];
+
+        // Function to render listings
+        function renderListings(filteredData) {
+            const listingsContainer = document.getElementById('listings');
+            listingsContainer.innerHTML = '';
+            filteredData.forEach(listing => {
+                const div = document.createElement('div');
+                div.classList.add('listing');
+                if (listing.featured) div.classList.add('featured');
+                div.innerHTML = `
+                    <img src="${listing.image}" alt="${listing.name}">
+                    <h3>${listing.name}</h3>
+                    <p><strong>Location:</strong> ${listing.location}</p>
+                    <p><strong>Services:</strong> ${listing.services}</p>
+                    <p><strong>Trends:</strong> ${listing.trends.join(', ')}</p>
+                    <p>${listing.description}</p>
+                    <iframe src="${listing.map}" width="100%" height="200" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+                    <p class="review">${listing.review}</p>
+                    <a href="${listing.website}" target="_blank">Visit Website</a>
+                    ${listing.affiliate ? `<a href="${listing.affiliate}" target="_blank" class="affiliate-link">Shop Related Products (Affiliate)</a>` : ''}
+                `;
+                listingsContainer.appendChild(div);
+            });
+        }
+
+        // Initial render
+        renderListings(listingsData);
+
+        // Search and filter functionality
+        const searchInput = document.getElementById('search-input');
+        const filterSelect = document.getElementById('filter-select');
+
+        function filterListings() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedTrend = filterSelect.value;
+
+            const filtered = listingsData.filter(listing => {
+                const matchesSearch = listing.name.toLowerCase().includes(searchTerm) ||
+                                      listing.services.toLowerCase().includes(searchTerm) ||
+                                      listing.description.toLowerCase().includes(searchTerm);
+                const matchesTrend = selectedTrend ? listing.trends.includes(selectedTrend) : true;
+                return matchesSearch && matchesTrend;
+            });
+
+            renderListings(filtered);
+        }
+
+        searchInput.addEventListener('input', filterListings);
+        filterSelect.addEventListener('change', filterListings);
+    </script>
+</body>
+</html>
